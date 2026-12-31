@@ -1,6 +1,5 @@
-code .\instructions\main.agent.md# Weekly Status Report Generator
-
-Generate a weekly status report in Markdown format.
+- Generate a weekly status report in Markdown format.
+- Apply the shared rules in [validate-reporting-data.agent.md](validate-reporting-data.agent.md).
 
 ## Required Structure
 

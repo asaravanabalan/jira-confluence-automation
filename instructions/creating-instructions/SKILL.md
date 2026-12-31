@@ -131,7 +131,7 @@ Each entry below is an instruction file with a one-line description. Optional su
 - Include practical examples when necessary, but keep them minimal.
 - Structure: bullet points with sub-bullets using `+` when needed.
 - Avoid long explanations - focus on what to do, not why
-- Look at existing files like `create-tool.agent.md`, `create-instruction.agent.md` for style reference.
+- Look at existing files such as [create-status-report.agent.md](../create-status-report.agent.md) and [weekly-status-report.agent.md](../weekly-status-report.agent.md) for style reference.
 - Use English for instruction content, respond in user's language.
 - Test practical examples before including them.
 - Keep file focused on one topic or workflow.

@@ -1,3 +1,4 @@
+- Apply the shared rules in [validate-reporting-data.agent.md](validate-reporting-data.agent.md).
 - Analyze normalized Jira issue and sprint records for project-health reporting.
 - Use this workflow only for verified, source-derived metrics and configured analysis rules.
 
@@ -43,7 +44,6 @@
 - Render an override as `Overridden` and preserve the rule-based health status and reasons separately.
 - Require a non-empty manual override rationale; reject an override that contains only status.
 - Reject overrides with a status outside Green, Amber, or Red.
-- Label manual override data as supplemental rather than source-derived.
 - Do not replace or erase rule-based status reasons when an override is applied.
 - Aggregate project work across the sprint or reporting scope.
 - Do not rank, compare, score, or present individual employee performance.
@@ -70,7 +70,6 @@
 - **Constraints**
 - Follow the MVP-first boundaries in `Module08-task/backlog.md`.
 - Use only verified normalized data and configured health rules.
-- Never invent missing metrics, owners, dates, sprint history, thresholds, or values.
 - Never rank or compare individual employee performance.
 - Never calculate scope additions or removals when sprint history is unavailable.
 - Keep all health calculations deterministic and configurable.

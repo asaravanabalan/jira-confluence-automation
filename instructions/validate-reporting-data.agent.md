@@ -1,0 +1,8 @@
+- Apply these shared rules whenever a workflow reports project facts or summarizes source data; keep domain-specific validation and source-precedence rules in the owning workflow.
+- Use facts supported by supplied source records or clearly labeled supplemental input; never invent owners, dates, metrics, risks, decisions, mitigations, actions, or other requested facts.
+- Preserve source identifiers, links, reporting periods, and provenance when available.
+- Mark unavailable requested values as `Unavailable`; distinguish unavailable values from zero, empty, or null values, and report zero only when a source supports it.
+- Report incompatible source values with their source references; never silently select, merge, or resolve conflicting facts.
+- Label supplemental plans, decisions, overrides, and other inputs as supplemental and non-source-derived wherever they appear.
+- Exclude credentials, authorization data, private comments, full issue descriptions, and unnecessary personal or sensitive customer data from reports, outputs, and logs; redact sensitive values before logging or serialization.
+- Follow the owning workflow's required-source, partial-result, and failure rules; do not present incomplete or failed work as a successful complete result.

@@ -1,6 +1,8 @@
 # How to Complete the Weekly Status Report
 
-Start with [template.md](template.md) and save a copy for the reporting week. Replace every bracketed prompt with current, verified information; remove unused placeholders and keep sections that do not apply with “None” or “Not applicable” so readers know they were considered.
+Start with [the weekly status-report template](../reports/template.md) and save a copy for the reporting week. Replace every bracketed prompt with current, verified information; remove unused placeholders and keep sections that do not apply with “None” or “Not applicable” so readers know they were considered.
+
+- Apply the shared rules in [validate-reporting-data.agent.md](validate-reporting-data.agent.md).
 
 ## Report details
 
@@ -28,6 +30,6 @@ Start with [template.md](template.md) and save a copy for the reporting week. Re
 1. Use concise, professional language and avoid repeating the same update in multiple sections.
 2. Verify dates, counts, owners, and delivery claims against project records or the responsible team.
 3. Distinguish completed work from ongoing work and forecast from commitment.
-4. Do not guess or invent missing information. Mark it as unknown and ask the relevant owner to confirm.
+4. Do not guess or invent missing information. Mark it as `Unavailable` and ask the relevant owner to confirm.
 5. Check that every Amber or Red status has a corresponding risk, next step, and any needed escalation.
 6. Remove these instructions from the report copy and review the final report before sharing it.

@@ -2,10 +2,12 @@
 
 - [`./creating-instructions/SKILL.md`](./creating-instructions/SKILL.md) — Author instruction and skill files, catalogs, IDE entry points, and reusable workflows.
   + Keywords: create instruction, update instruction, authoring rules, instruction catalog, Copilot instructions, Cursor rules, Claude commands, skill
-- [`./creating-instructions.agent.md`](./creating-instructions.agent.md) — Author instruction and skill files, catalogs, IDE entry points, and reusable workflows.
-  + Keywords: create instruction, update instruction, authoring rules, instruction catalog, Copilot instructions, Cursor rules, Claude commands
-- [`./create-status-report.agent.md`](./create-status-report.agent.md) — Create a weekly team status report with fixed sections, progress updates, risks, blockers, and action items.
-  + Keywords: weekly status, status report, sprint report, team update, risks, blockers, action items
+- [`./validate-reporting-data.agent.md`](./validate-reporting-data.agent.md) — Apply shared source-integrity, provenance, missing-data, conflict, supplemental-input, and privacy rules to reporting workflows.
+  + Keywords: reporting integrity, source validation, provenance, unavailable data, conflicting facts, supplemental input, report privacy
+- [`./create-status-report.agent.md`](./create-status-report.agent.md) — Produce a concise weekly team update using only Accomplishments, Blockers, and Next Week sections.
+  + Keywords: short status update, three-section report, accomplishments, blockers, next week
+- [`./fill-status-report-template.agent.md`](./fill-status-report-template.agent.md) — Complete the weekly status-report template with verified project updates, delivery status, risks, and decisions needed.
+  + Keywords: fill report template, weekly template, manual status report, report preparation, template instructions
 - [`./weekly-status-report.agent.md`](./weekly-status-report.agent.md) — Generate a source-grounded weekly project status report with sprint metrics, health rationale, provenance, and explicit data limitations.
   + Keywords: weekly status report generation, project status report, report generation, Jira, Confluence, sprint metrics, project health, reporting period, source provenance
 - [`./jira-confluence-data-retrieval.agent.md`](./jira-confluence-data-retrieval.agent.md) — Retrieve and normalize Jira and Confluence data for status reporting with read-only access, provenance, pagination, deduplication, and conflict reporting.

@@ -1,3 +1,4 @@
+- Apply the shared rules in [validate-reporting-data.agent.md](validate-reporting-data.agent.md).
 - Retrieve Jira and Confluence source data for the weekly status-report workflow without modifying either source.
 - Treat live integration as an MVP source-retrieval phase, not as authorization to change Jira or Confluence objects.
 - Use read-only Atlassian Cloud REST operations only.
@@ -42,10 +43,7 @@
 - Normalize eligible Confluence pages into common page records and extracted project-update, risk, decision, blocker, dependency, and action-item facts.
 - Preserve Confluence source links and reporting-period metadata on each selected page and extracted fact.
 - Mark custom Jira fields, points, sprint history, scope changes, and other unmapped or inaccessible values as unavailable rather than inventing them.
-- Mark missing owners, dates, metrics, sources, and fields as `Unavailable`.
 - Detect incompatible source facts, including different values for issue status, sprint metrics, scope, decisions, blockers, dates, owners, or priorities.
-- Report conflicts explicitly with each source value and source reference.
-- Do not silently choose one conflicting value or merge incompatible values.
 - Apply source precedence only where the backlog explicitly defines it, such as Jira for issue and sprint metrics and Confluence for documented updates and stakeholder decisions.
 - Continue independently for source-neutral normalization when one source is unavailable.
 - Return a clearly labeled partial retrieval for Confluence availability failures when Jira core data is available.
@@ -87,7 +85,5 @@
 - Minimize external context and redact credentials, full descriptions, private comments, and unnecessary personal data if optional narrative processing is later enabled.
 - Use no write, update, delete, archive, comment, publish, or deployment operations.
 - Use only configured Jira project keys, board IDs, Confluence space keys, labels, parent IDs, and relevant children.
-- Do not invent owners, dates, risks, decisions, mitigations, actions, metrics, priorities, or field values.
-- Do not silently resolve missing values or conflicting facts.
 - Prefer no data over a guessed or unsupported value.
 - Preserve existing report files when retrieval or normalization fails.
