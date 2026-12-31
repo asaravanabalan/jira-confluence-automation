@@ -1,0 +1,24 @@
+- Use normalized project, issue, sprint, and Confluence records as source data; accept the reporting period, generation timestamp, calculated sprint metrics, project-health result, and source provenance/configuration with them.
+- Accept structured supplemental input for decisions, plans, health overrides, risks, and action items; label every such input as supplemental and non-source-derived wherever it appears.
+- Validate the reporting period, configured time zone, project scope, and required project identifiers before generating a report.
+- Use the configured reporting-week boundaries; default to the previous seven complete calendar days only when no explicit period is configured.
+- Prefer Jira for issue and sprint metrics and Confluence for documented updates and stakeholder decisions; preserve source links and reporting-period metadata.
+- Use only verified metrics and facts derived from the supplied source records or clearly labeled supplemental input; never invent owners, dates, metrics, risks, decisions, mitigations, or actions.
+- Generate the executive summary deterministically from verified metrics and source-derived facts, and keep it between 150 and 250 words.
+- Organize accomplishments, sprint progress, completed work, and in-progress work using period-filtered source records; identify completed work from source history where available.
+- Summarize bugs, blockers, dependencies, risks, decisions, priorities, and action items without copying full issue descriptions.
+- Aggregate work without ranking employees or presenting individual employee performance.
+- Calculate and report completed, in-progress, pending, blocked, and bug counts, plus issue-count and story-point completion percentages only when their required source values are available.
+- Include sprint scope additions/removals and previous-period comparisons only when source history supports them; otherwise mark the values `Unavailable`.
+- Apply configured deterministic health rules for critical blockers, milestone risk, sprint progress, and material scope changes; report `Green`, `Amber`, or `Red` and explain each contributing reason.
+- When a manual health override is supplied, report `Overridden` with its status and rationale while retaining the rule-based status and reasons.
+- Report conflicting source facts explicitly instead of silently selecting or merging incompatible values.
+- Mark every missing owner, date, metric, source, field, history value, or other requested fact as `Unavailable`; do not imply unavailable information is zero or complete.
+- If Jira core project or sprint data is unavailable, stop without producing a success-shaped report; if Confluence is unavailable but Jira core data is available, generate a clearly labeled partial report and disclose the limitation.
+- Include title, project name, reporting period, generation time, overall health and rationale, and source provenance/configured sources in the Markdown report.
+- Use the report title followed by these sections in order: `## Executive Summary`, `## Overall Project Health`, `## Accomplishments`, `## Sprint Progress`, `## Completed Work`, `## In-Progress Work`, `## Bugs and Blockers`, `## Dependencies and Risks`, `## Decisions and Priorities`, `## Action Items`, and `## Data Limitations and Unavailable Information`.
+- Include concise Markdown tables for risks, decisions, action items, and data limitations; mark unavailable table values `Unavailable` and label supplemental entries as non-source-derived.
+- Include useful source links or identifiers for source-derived facts, and state the reporting period and configured source information so the report can be reproduced.
+- Generate a unique, period-based Markdown filename in the configured output directory; create that directory if needed and refuse to overwrite an existing report unless overwrite was explicitly requested.
+- Preserve existing reports if source retrieval or rendering fails, and report invalid configuration, unavailable core data, and output-write failures explicitly rather than claiming success.
+- Keep the report concise, reproducible, and consistent with the backlog; omit detailed issue lists unless needed and never include full issue descriptions, credentials, private comments, or unnecessary personal data.

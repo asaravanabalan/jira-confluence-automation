@@ -1,0 +1,81 @@
+- Analyze normalized Jira issue and sprint records for project-health reporting.
+- Use this workflow only for verified, source-derived metrics and configured analysis rules.
+
+- **Input Format**
+- Accept normalized Jira issue records containing type, status, priority, assignee, creation and update dates, resolution date, sprint, points, labels, components, dependencies, and blocker indicators.
+- Accept sprint records containing ID, name, start date, end date, goal, committed points, completed points, remaining points, and scope changes.
+- Accept sprint scope additions and removals only when backed by available sprint history.
+- Accept reporting-period boundaries and period-specific issue or sprint metrics.
+- Accept previous-period metrics and comparison history when available.
+- Accept configured health-rule thresholds for critical blockers, milestone risk, sprint progress, and material scope change.
+- Accept health-rule precedence configuration.
+- Accept an optional manual health override containing both status and rationale.
+- Reject or mark as unavailable inputs that are not normalized, not scoped to the reporting period, or lack supporting source history.
+- Preserve each input value's source provenance and reporting-period metadata.
+
+- **Processing Steps**
+- Validate normalized issue fields, sprint fields, reporting-period boundaries, health-rule configuration, and previous-period data before calculation.
+- Calculate completed issue count from issues completed during the reporting period.
+- Identify an issue as completed during the period only when source history proves a resolution or completion transition occurred within the period.
+- Calculate in-progress, pending, blocked, and bug counts from verified normalized issue status and type fields.
+- Count bugs only for issues verified as bug type; count blockers only for issues verified as blocked or containing a verified blocker indicator.
+- Do not infer status, type, blocker, resolution, or completion state from missing or contradictory fields.
+- Calculate story-point completion percentage as completed points divided by committed points when both values are verified and committed points are nonzero.
+- Calculate issue-count completion percentage as completed issues divided by total in-scope issues when both values are verified and the total is nonzero.
+- Mark story-point completion or issue-count completion as `Unavailable` when inputs are missing, inconsistent, unmappable, or invalid.
+- Calculate sprint scope additions and removals only from verified sprint history.
+- Define scope additions as verified issue or story-point entries added to the sprint after baseline creation.
+- Define scope removals as verified issue or story-point entries removed from the sprint after baseline creation.
+- Mark scope additions, removals, and scope-change history as `Unavailable` when history is absent or incomplete.
+- Do not derive scope changes from current membership alone when historical baseline or removal data is unavailable.
+- Compare current and previous reporting-period issue counts and story-point metrics only when both periods have supported source history.
+- Mark unsupported previous-period comparisons as `Unavailable`; do not extrapolate or estimate them.
+- Apply critical-blocker health rules to verified blocker counts or indicators.
+- Apply milestone-risk health rules to verified deadline, milestone, blocker, and sprint-progress evidence.
+- Apply sprint-progress health rules to verified committed, completed, remaining, and time-bound progress values.
+- Apply material-scope-change health rules only to verified scope additions or removals.
+- Evaluate all configured rules in precedence order.
+- Use a deterministic precedence result that documents the first decisive rule or the configured highest-severity rule.
+- Map each rule result to Green, Amber, or Red using the configured thresholds and precedence.
+- Generate a deterministic, concise reason for every rule that affected the result.
+- Generate no reason based on missing metrics; mark that metric and the corresponding rule result as `Unavailable`.
+- Preserve all rule-based reasons after a manual override is applied.
+- Render an override as `Overridden` and preserve the rule-based health status and reasons separately.
+- Require a non-empty manual override rationale; reject an override that contains only status.
+- Reject overrides with a status outside Green, Amber, or Red.
+- Label manual override data as supplemental rather than source-derived.
+- Do not replace or erase rule-based status reasons when an override is applied.
+- Aggregate project work across the sprint or reporting scope.
+- Do not rank, compare, score, or present individual employee performance.
+- Do not include employee-level productivity rankings or infer ownership from assignee data for health calculations.
+
+- **Output Format**
+- Return a sprint-metrics summary containing completed, in-progress, pending, blocked, bug, and issue-count values.
+- Include committed, completed, and remaining story points in the sprint metrics summary.
+- Include issue-count completion percentage and story-point completion percentage.
+- Include the reporting period and previous-period comparison metadata.
+- Include scope additions, removals, and scope-change status.
+- Mark unavailable metrics, history, dates, owners, and comparisons explicitly as `Unavailable`.
+- Return the rule-based project health as Green, Amber, or Red.
+- Return an ordered, deterministic list of reasons supporting the rule-based health status.
+- Include the configured rule and threshold that supports each reason.
+- Return manual override status as absent or `Overridden`.
+- When overridden, include the manual Green, Amber, or Red status and its mandatory rationale.
+- Keep rule-based status and reasons separate from manual override status and rationale.
+- Include source references or source-derived provenance for each verified metric used in health decisions.
+- Include reporting-period metadata for period-based metrics and comparisons.
+- Return validation or calculation errors for invalid configuration, unsupported history, ambiguous fields, and division or comparison failures.
+- Never return inferred values as verified metrics.
+
+- **Constraints**
+- Follow the MVP-first boundaries in `Module08-task/backlog.md`.
+- Use only verified normalized data and configured health rules.
+- Never invent missing metrics, owners, dates, sprint history, thresholds, or values.
+- Never rank or compare individual employee performance.
+- Never calculate scope additions or removals when sprint history is unavailable.
+- Keep all health calculations deterministic and configurable.
+- Preserve the distinction between rule-based health and manual overrides.
+- Do not use unavailable values to trigger Green, Amber, or Red results.
+- Do not silently substitute current-period values for previous-period values.
+- Do not infer missing configured thresholds or precedence.
+- Do not replace `Unavailable` with zero unless the source explicitly proves a zero value.

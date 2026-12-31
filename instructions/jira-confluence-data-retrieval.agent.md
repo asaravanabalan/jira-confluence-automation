@@ -1,0 +1,93 @@
+- Retrieve Jira and Confluence source data for the weekly status-report workflow without modifying either source.
+- Treat live integration as an MVP source-retrieval phase, not as authorization to change Jira or Confluence objects.
+- Use read-only Atlassian Cloud REST operations only.
+
+- **Input Format**
+- Accept a JSON or YAML configuration containing Jira project keys and Jira board IDs.
+- Accept Confluence space keys, labels, optional parent page IDs, and relevant reporting-period settings.
+- Require configured Jira project scope and Confluence space scope to be explicit; reject empty or missing values before retrieval.
+- Accept a reporting period with a start timestamp and end timestamp.
+- Use the configured time zone when interpreting reporting-period boundaries and calendar-day calculations.
+- Default to the previous seven complete calendar days when no explicit reporting period is provided.
+- Support reporting-week boundary overrides only through validated configuration.
+- Accept environment-based Jira and Confluence credentials associated with dedicated least-privilege read accounts.
+- Accept configurable Jira custom-field mappings and estimated-effort field mappings.
+- Reject checked-in credentials, missing credentials required for a configured source, and source configurations outside the allowed project, board, or space scope.
+- Do not accept supplemental source facts as a replacement for unavailable Jira or Confluence data.
+
+- **Processing Steps**
+- Validate configuration, credential availability, reporting-period boundaries, time zone, project scope, board scope, space scope, and field mappings before retrieval.
+- Reject invalid scope or period configuration with a clear validation error and retrieve no source data.
+- Retrieve Jira project data only for configured project keys.
+- Retrieve Jira issue data only from configured project keys and configured boards.
+- Retrieve Jira changelog data for issues in scope so issue history, resolution, status changes, sprint membership, and period changes can be verified.
+- Retrieve Jira sprint data for configured boards.
+- Retrieve sprint membership and scope history when available.
+- Mark sprint history and scope-change values as unavailable when permissions or provider history do not support them.
+- Retrieve Confluence pages only from configured spaces.
+- Select Confluence pages by configured spaces, labels, reporting period, optional parent page IDs, and relevant children.
+- Apply reporting-period filtering to Confluence page creation and update activity using configured time-zone boundaries.
+- Exclude archived, deleted, draft, inaccessible, attachment, private-comment, and out-of-scope content.
+- Exclude private comments and do not treat them as page content or source updates.
+- Deduplicate Confluence pages selected through multiple criteria, such as space, label, parent, and date selection.
+- Use Jira as the preferred source for issue and sprint metrics.
+- Use Confluence as the preferred source for documented updates, risks, decisions, dependencies, blockers, and action items.
+- Preserve source links for every selected Jira and Confluence record.
+- Preserve retrieval provenance, including source provider, object ID or key, source URL, configured scope, reporting-period metadata, and relevant field mapping.
+- Normalize Jira project responses into common project records.
+- Normalize Jira issue responses into common issue records with type, status, priority, assignee, creation and update dates, resolution date, sprint, points, labels, components, dependencies, and blocker indicator.
+- Normalize Jira changelog responses into common issue-history records.
+- Normalize Jira sprint responses into common sprint records with ID, name, dates, goal, committed points, completed points, remaining points, and scope changes.
+- Apply period filtering to issue creation, updates, resolution, and sprint membership changes.
+- Normalize eligible Confluence pages into common page records and extracted project-update, risk, decision, blocker, dependency, and action-item facts.
+- Preserve Confluence source links and reporting-period metadata on each selected page and extracted fact.
+- Mark custom Jira fields, points, sprint history, scope changes, and other unmapped or inaccessible values as unavailable rather than inventing them.
+- Mark missing owners, dates, metrics, sources, and fields as `Unavailable`.
+- Detect incompatible source facts, including different values for issue status, sprint metrics, scope, decisions, blockers, dates, owners, or priorities.
+- Report conflicts explicitly with each source value and source reference.
+- Do not silently choose one conflicting value or merge incompatible values.
+- Apply source precedence only where the backlog explicitly defines it, such as Jira for issue and sprint metrics and Confluence for documented updates and stakeholder decisions.
+- Continue independently for source-neutral normalization when one source is unavailable.
+- Return a clearly labeled partial retrieval for Confluence availability failures when Jira core data is available.
+- Stop retrieval and report a failure without a misleading success report when Jira core project or sprint data is unavailable.
+- Preserve prior report files and prior output artifacts when source retrieval or rendering fails.
+- Handle Jira and Confluence pagination completely; stop safely and report a pagination error if continuation is malformed or unavailable.
+- Bound retry attempts and use provider retry guidance, including retry-after and rate-limit headers, without retrying indefinitely.
+- Handle authentication, authorization, timeout, malformed-response, pagination, rate-limit, and provider-outage failures explicitly.
+- Map 401 and missing credentials to authentication errors.
+- Map 403 and denied objects to permission or access errors.
+- Map 429 and retry-after exhaustion to bounded rate-limit errors.
+- Map timeout and provider outage failures to source-availability errors.
+- Map malformed provider responses to validation or parsing errors.
+- Log only provider-neutral status and structural details needed for diagnosis.
+- Never place credentials, authorization headers, secret values, full issue descriptions, private comments, or unnecessary personal data in logs or output.
+- Redact sensitive values before structured logging or error serialization.
+- Validate every normalized record against its model and source-provenance requirements.
+- Verify that configured scope was enforced and that excluded records are not represented as retrieved or normalized source facts.
+- Verify period boundaries and reporting-period metadata on every period-filtered or page-derived record.
+
+- **Output Format**
+- Return structured normalized records for projects, issues, sprint history, and Confluence pages.
+- Include normalized project-update, risk, decision, blocker, dependency, and action-item facts only when supported by retrieved source content.
+- Include source references for each normalized record or extracted fact.
+- Include reporting-period metadata for period-filtered results and generated records.
+- Include source provenance, provider name, object identifier or key, source URL, scope, retrieval status, and field-mapping context where available.
+- Add an explicit `Unavailable` indicator for each required field that cannot be obtained or mapped.
+- Distinguish unavailable values from empty values and null values.
+- Represent source conflicts as structured conflict records containing the field, incompatible values, source references, and conflict status.
+- Return clear retrieval and validation errors with source, operation, failure category, object scope, and a safe remediation hint.
+- Label partial results explicitly and identify each unavailable source or missing core dataset.
+- Return no success-shaped report or record set when required Jira core project or sprint data is unavailable.
+- Keep credential values and sensitive source content absent from all result fields, logs, and exported metadata.
+
+- **Constraints**
+- Follow the strict MVP-first and live-integration boundaries in `Module08-task/backlog.md`.
+- Defer scheduling and distribution; retrieval must support on-demand execution only.
+- Keep optional LLM processing disabled; do not send retrieved context to an external LLM unless the project explicitly opts in through separate configuration.
+- Minimize external context and redact credentials, full descriptions, private comments, and unnecessary personal data if optional narrative processing is later enabled.
+- Use no write, update, delete, archive, comment, publish, or deployment operations.
+- Use only configured Jira project keys, board IDs, Confluence space keys, labels, parent IDs, and relevant children.
+- Do not invent owners, dates, risks, decisions, mitigations, actions, metrics, priorities, or field values.
+- Do not silently resolve missing values or conflicting facts.
+- Prefer no data over a guessed or unsupported value.
+- Preserve existing report files when retrieval or normalization fails.
