@@ -1,0 +1,20 @@
+{
+  "project": "Example Delivery Project",
+  "reporting_period": "Monday, December 28-Friday, January 1, 2027",
+  "prepared_by": "Project Team",
+  "overall_status": "Green",
+  "executive_summary": "The team completed the planned report prototype and resolved the highest-priority setup issues.",
+  "key_accomplishments": [
+    "Completed the local report data and Markdown formatting prototype"
+  ],
+  "activities_completed": [
+    "Validated the report data shape and rendering behavior"
+  ],
+  "risks": [],
+  "upcoming_priorities": [
+    "Connect approved project data sources"
+  ],
+  "support_required": [
+    "None"
+  ]
+}
