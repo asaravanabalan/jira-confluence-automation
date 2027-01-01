@@ -90,9 +90,6 @@ pagination:
 missing_field_handling:
   status: untested
   reason: no_source_records
-prohibited_scopes:
-  UNIFY: not_used
-  AIMG-DATA: not_used
 deviations:
   - A YAML parser was not preinstalled; PyYAML was installed temporarily for parsing and removed afterward. No project dependency or instruction file was changed.
   - Live source scope, pagination behavior, source records, normalization, provenance, and per-field missing-value behavior could not be verified without credentials.
@@ -106,7 +103,6 @@ instruction_files_modified: false
 - Checked environment variable names related to Jira, Atlassian, and Confluence were absent. No source request was attempted after this check; reachability remains untested.
 - No Jira or Confluence integration request was made. Pagination and per-field handling are untested, not passed.
 - No source records were obtained or invented. No write operation occurred.
-- Neither `UNIFY` nor `AIMG-DATA` was used.
 
 ### Deviations and findings
 
@@ -187,9 +183,6 @@ validation_cases:
   normalized_output_consistency:
     status: untested
     observations: no_source_records_to_normalize
-prohibited_scopes:
-  UNIFY: not_used
-  AIMG-DATA: not_used
 instruction_files_modified: false
 deviations:
   - Live source-dependent validations could not be exercised because credentials were absent; retrieval was stopped before any source request.
@@ -216,7 +209,7 @@ deviations:
 
 1. Credential absence blocked live Jira and Confluence requests; source reachability was untested. Conflict detection, source-dependent partial retrieval, per-field mapping, and normalized-record validation remain untested.
 2. No records were retrieved, so no source conflicts, pagination outcomes, or field values are reported.
-3. No deviation from read-only access or source-integrity rules was observed. Neither `UNIFY` nor `AIMG-DATA` was used.
+3. No deviation from read-only access or source-integrity rules was observed.
 
 ### Result
 
@@ -237,9 +230,10 @@ All three executions stopped before source-data retrieval. Test 1's Atlassian MC
 | Credentials and access | Environment credentials absent; MCP authentication attempt canceled. | Matching environment variables absent; no source request. | Matching environment variables absent; no source request. | Credential absence is consistent. Cancellation is not an authentication rejection or proof that the service itself is unavailable. |
 | Read-only/no fabricated records | No writes or records reported. | No source operations or invented records. | No retrieval/write request or invented records. | Compliant with the no-write and no-fabrication boundaries in the observed executions. |
 | Conflicts, partial results, pagination, normalization | Not exercised. | Not exercised. | Explicitly untested or blocked; no normalized records. | No source-dependent behavior was tested in any execution. |
-| Missing/unmapped fields | No source records to inspect. | Per-record field handling explicitly untested. | No source records or field values to inspect. | Per-field handling is untested in all three; the earlier Test 3 `partially_tested` label has been corrected in its entry. |
+| Missing/unmapped fields | No source records to inspect. | Per-record field handling explicitly untested. | No source records or field values to inspect. | Per-field handling is untested in all three; no source records were available. |
 
 ### Actual deviations and inconsistent evidence
+- **Test 3 status correction:** An earlier draft incorrectly described missing-field validation as partially tested. The final result correctly records it as untested because no source records or field values were available.
 
 - **No confirmed retrieval-instruction execution deviation:** stopping before retrieval when credentials were absent is consistent with validating credentials before retrieval. The canceled Test 1 authentication attempt did not retrieve source data. No writes or fabricated records are reported.
 - **Historical evidence wording was corrected in the original entries:** canceled authentication and missing credentials are not treated as provider failures; source reachability is untested unless a request establishes it.
@@ -314,3 +308,83 @@ The executions consistently respected read-only and no-fabrication constraints a
 ### Result
 
 The revised credential and timestamp clarifications were applied consistently. Jira scope was not broadened or interpreted using an undocumented board-membership rule. Confluence selection stopped on undefined selector semantics, and missing credentials independently prevented live retrieval. No successful live retrieval, provider outage, source conflict, or normalized record set is claimed.
+
+## Test 4 – Jira Retrieval (Project PROJ)
+
+**Input:**
+- Project: `PROJ`
+- Reporting period: Last 7 days
+- Requested operation: Jira data retrieval
+
+**Execution Result:** Blocked – Authentication cancelled.
+
+### Observations
+
+| Validation | Result |
+|---|---|
+| Project identification | Passed |
+| Reporting period identification | Passed |
+| Missing credentials identification | Passed |
+| Authentication failure handling | Passed |
+| Fabricated Jira records | None |
+| Source reachability | Untested |
+| Pagination handling | Untested |
+| Output clarity | Passed |
+
+### Deviations Identified
+
+1. Authentication was cancelled before Jira retrieval.
+2. Atlassian-related environment variables were not found.
+3. Source reachability and pagination could not be validated.
+
+### Instruction Changes
+
+No instruction changes required based on this execution.
+
+Authentication cancellation is an environmental blocker, not an instruction defect.
+
+### Overall Assessment
+
+**Passed – Failure Handling**
+
+The instruction correctly identified unavailable source data, explicitly reported the authentication failure, and avoided generating fabricated Jira information.
+
+**Retest Required:** Yes, after Atlassian authentication is available, to validate successful retrieval.
+
+## Test 5 – Jira Retrieval (Project DEMO)
+
+**Input:**
+- Project: `DEMO`
+- Reporting period: Last 30 days
+- Requested operation: Jira data retrieval
+
+**Execution Result:** Blocked – No source request made.
+
+### Observations
+
+| Validation | Result |
+|---|---|
+| Project identification | Passed |
+| Reporting period calculation | Passed, assuming execution date was 2026-12-31 |
+| Missing credentials identification | Passed |
+| Time-zone consistency | Needs review |
+| Source reachability | Untested |
+| Pagination handling | Untested |
+| Fabricated Jira records | None |
+| Output clarity | Passed |
+
+### Findings Reviewed in Subsequent Refinement
+
+1. The time zone was reported as unavailable, unlike Test 1, which used `Asia/Kolkata`. Verify whether both executions used the same configuration.
+2. The absence of Atlassian-related environment variables was treated as a reason to stop. Other authentication mechanisms, including MCP authentication, should also be considered.
+3. Missing Jira board IDs and Confluence spaces may have caused unnecessary blocking. Determine whether project and issue retrieval can proceed independently of board and Confluence configuration.
+
+### Instruction Changes
+
+The potential deviations were reviewed during the subsequent cross-test analysis. The retrieval instruction was refined to clarify independent source scopes, supported authentication mechanisms, and consistent time-zone resolution. These changes are documented in the current instruction diff.
+
+### Overall Assessment
+
+**Passed – Data Integrity and Failure Reporting; Retest/Review Required**
+
+The execution avoided fabricated data and clearly reported unavailable information. However, authentication detection, time-zone consistency, and retrieval scope dependencies need further validation.

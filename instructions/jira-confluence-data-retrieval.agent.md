@@ -6,18 +6,20 @@
 - **Input Format**
 - Accept a JSON or YAML configuration containing Jira project keys and Jira board IDs.
 - Accept Confluence space keys, labels, optional parent page IDs, and relevant reporting-period settings.
-- Require configured Jira project scope and Confluence space scope to be explicit; reject empty or missing values before retrieval.
+- Require explicit scope for each source being retrieved. Jira project retrieval requires configured Jira project keys. Jira issue and sprint retrieval requires configured Jira project keys and board IDs. Enforce project keys and board IDs as separate scope limits and verify issue-to-board membership using source evidence. Confluence retrieval requires configured Confluence space keys. Do not require configuration for an unrelated source when it is not requested.
 - Accept a reporting period with a start timestamp and end timestamp.
 - Use the configured time zone when interpreting reporting-period boundaries and calendar-day calculations.
+- Resolve the reporting time zone from explicit reporting configuration or an approved environment-level default. If neither is available, report the missing time zone and do not silently assume one. Apply the same resolution rules consistently across executions.
 - Default to the previous seven complete calendar days when no explicit reporting period is provided.
 - Support reporting-week boundary overrides only through validated configuration.
-- Accept environment-based Jira and Confluence credentials associated with dedicated least-privilege read accounts.
+- Check supported authentication mechanisms for each configured source, including configured MCP connections and environment-based credentials. Do not assume that credentials are unavailable solely because environment variables are absent. Never expose credential values.
+- Use dedicated least-privilege read accounts for environment-based Jira and Confluence credentials.
 - Accept configurable Jira custom-field mappings and estimated-effort field mappings.
 - Reject checked-in credentials, missing credentials required for a configured source, and source configurations outside the allowed project, board, or space scope.
 - Do not accept supplemental source facts as a replacement for unavailable Jira or Confluence data.
 
 - **Processing Steps**
-- Validate configuration, credential availability, reporting-period boundaries, time zone, project scope, board scope, space scope, and field mappings before retrieval.
+- Validate configuration, credential availability, reporting-period boundaries, time zone, and field mappings before retrieval. Validate project, board, and Confluence space scopes independently according to the sources and data types requested. Do not block retrieval from one configured source solely because an unrelated source scope is unavailable. This independence does not waive required Jira core project or sprint datasets, or the configured project and board scope required for Jira issue and sprint retrieval.
 - Interpret timestamps without an explicit UTC offset as local times in the configured time zone. Convert timestamps with an explicit offset as instants to the configured time zone before comparison.
 - Treat the reporting period as inclusive at both ends (`start <= event_time <= end`) after timestamp interpretation and normalization.
 - Reject invalid scope or period configuration with a clear validation error and retrieve no source data.
