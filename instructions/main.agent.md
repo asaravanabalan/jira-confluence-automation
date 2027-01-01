@@ -10,6 +10,8 @@
   + Keywords: fill report template, weekly template, manual status report, report preparation, template instructions
 - [`./weekly-status-report.agent.md`](./weekly-status-report.agent.md) — Generate a source-grounded weekly project status report with sprint metrics, health rationale, provenance, and explicit data limitations.
   + Keywords: weekly status report generation, project status report, report generation, Jira, Confluence, sprint metrics, project health, reporting period, source provenance
+- [`./calculate-compound-interest.agent.md`](./calculate-compound-interest.agent.md) — Calculate compound interest using the command-line script and present the inputs and results clearly.
+  + Keywords: compound interest, interest calculation, principal, annual rate, compounding frequency, investment duration
 - [`./jira-confluence-data-retrieval.agent.md`](./jira-confluence-data-retrieval.agent.md) — Retrieve and normalize Jira and Confluence data for status reporting with read-only access, provenance, pagination, deduplication, and conflict reporting.
   + Keywords: Jira, Confluence, Atlassian, project retrieval, issue retrieval, changelog, sprint, Confluence pages, data normalization, source provenance, reporting period
 - [`./sprint-health-analysis.agent.md`](./sprint-health-analysis.agent.md) — Calculate sprint metrics, period comparisons, scope changes, and deterministic Green, Amber, or Red project health with manual override handling.

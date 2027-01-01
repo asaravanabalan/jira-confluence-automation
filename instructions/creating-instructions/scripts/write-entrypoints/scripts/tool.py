@@ -75,7 +75,24 @@ def _store(content: str, workspace: str | Path, relative: str, prefix: str = "")
 
 @published
 def write_copilot(content: str, workspace: str | Path = ".") -> Path:
-    """Replace the Copilot entrypoint with the supplied content."""
+    """Publish content to the project Copilot entrypoint.
+
+    Args:
+        content: UTF-8-encodable instruction content to publish.
+        workspace: Existing project directory. Defaults to the current directory.
+
+    Returns:
+        Path to the written .github/copilot-instructions.md file.
+
+    Raises:
+        ValueError: If the workspace or destination is invalid.
+        OSError: If directory creation or file publication fails.
+        UnicodeError: If content cannot be encoded as UTF-8.
+
+    Side effects:
+        Creates the destination directory if necessary and replaces the
+        existing entrypoint. Existing content is not merged or preserved.
+    """
     return _store(content, workspace, ".github/copilot-instructions.md")
 
 

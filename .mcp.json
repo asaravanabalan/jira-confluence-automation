@@ -1,18 +1,33 @@
+
 {
-	"mcpServers": {
-		"echo-windows": {
-			"type": "stdio",
-			"command": "powershell.exe",
-			"args": [
-				"-NoProfile",
-				"-ExecutionPolicy",
-				"Bypass",
-				"-File",
-				"C:\\Workspace\\hello-genai/tools/mcp-echo.ps1"
-			],
-			"tools": [
-				"*"
-			]
-		}
-	}
+    "mcpServers": {
+        "echo-windows": {
+            "type": "stdio",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "C:\\Workspace\\hello-genai/tools/mcp-echo.ps1"
+            ],
+            "tools": ["*"]
+        },
+        "atlassian": {
+            "type": "http",
+            "url": "https://mcp.atlassian.com/v2/mcp"
+        },
+        "github": {
+    "type": "http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "tools": [
+        "get_me",
+        "search_repositories",
+        "create_repository",
+        "push_files",
+        "get_file_contents",
+        "create_or_update_file"
+    ]
+}
+    }
 }
