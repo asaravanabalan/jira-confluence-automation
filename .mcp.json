@@ -1,0 +1,18 @@
+{
+	"mcpServers": {
+		"echo-windows": {
+			"type": "stdio",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"C:\\Workspace\\hello-genai/tools/mcp-echo.ps1"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
