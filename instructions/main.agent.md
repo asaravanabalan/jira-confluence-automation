@@ -14,3 +14,9 @@
   + Keywords: Jira, Confluence, Atlassian, project retrieval, issue retrieval, changelog, sprint, Confluence pages, data normalization, source provenance, reporting period
 - [`./sprint-health-analysis.agent.md`](./sprint-health-analysis.agent.md) — Calculate sprint metrics, period comparisons, scope changes, and deterministic Green, Amber, or Red project health with manual override handling.
   + Keywords: sprint metrics, story points, completion percentage, scope changes, project health, Green, Amber, Red, health rules, blockers, milestone risk, previous period, manual override
+- [`./use-filter-reporting-period.agent.md`](./use-filter-reporting-period.agent.md) — Filter normalized Jira issues to those with supported events in an inclusive reporting period.
+  + Keywords: filter reporting period, period-filter issues, issue events, creation date, update date, resolution date, sprint membership changes
+- [`./use-calculate-sprint-metrics.agent.md`](./use-calculate-sprint-metrics.agent.md) — Calculate deterministic sprint status, bug, blocker, issue-completion, and story-point metrics from normalized JSON.
+  + Keywords: calculate sprint metrics, issue completion percentage, story-point completion, sprint status counts, bug count, blocked count
+- [`./use-calculate-sprint-scope.agent.md`](./use-calculate-sprint-scope.agent.md) — Calculate reporting-period sprint scope additions and removals from complete, verified membership history.
+  + Keywords: calculate sprint scope, scope additions, scope removals, membership history, sprint scope changes
