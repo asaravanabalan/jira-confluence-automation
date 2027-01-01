@@ -18,16 +18,20 @@
 
 - **Processing Steps**
 - Validate configuration, credential availability, reporting-period boundaries, time zone, project scope, board scope, space scope, and field mappings before retrieval.
+- Interpret timestamps without an explicit UTC offset as local times in the configured time zone. Convert timestamps with an explicit offset as instants to the configured time zone before comparison.
+- Treat the reporting period as inclusive at both ends (`start <= event_time <= end`) after timestamp interpretation and normalization.
 - Reject invalid scope or period configuration with a clear validation error and retrieve no source data.
 - Retrieve Jira project data only for configured project keys.
 - Retrieve Jira issue data only from configured project keys and configured boards.
+- Respect configured Jira project keys and board IDs as separate hard scope limits; do not broaden one based on the other or infer issue-to-board membership unless it is explicitly established by the source or approved requirements. If the source does not provide enough information to verify how a configured scope applies, report that scope as unverified and do not claim it was enforced.
 - Retrieve Jira changelog data for issues in scope so issue history, resolution, status changes, sprint membership, and period changes can be verified.
 - Retrieve Jira sprint data for configured boards.
 - Retrieve sprint membership and scope history when available.
 - Mark sprint history and scope-change values as unavailable when permissions or provider history do not support them.
 - Retrieve Confluence pages only from configured spaces.
-- Select Confluence pages by configured spaces, labels, reporting period, optional parent page IDs, and relevant children.
-- Apply reporting-period filtering to Confluence page creation and update activity using configured time-zone boundaries.
+- Treat configured Confluence spaces as hard scope boundaries for pages and child pages.
+- Select Confluence pages within those spaces using configured labels, reporting-period activity, optional parent-page IDs, and relevant children, applying only selector-combination behavior explicitly defined by approved configuration or product requirements. If the combination semantics needed for selection are undefined, report the ambiguity and do not silently choose OR or AND behavior or retrieve pages under an inferred combination rule. Keep every selected page and child within the configured space boundaries, and deduplicate pages selected through multiple criteria.
+- When date-based Confluence filtering is applied, use the inclusive reporting-period boundaries for page creation or update activity in the configured time zone.
 - Exclude archived, deleted, draft, inaccessible, attachment, private-comment, and out-of-scope content.
 - Exclude private comments and do not treat them as page content or source updates.
 - Deduplicate Confluence pages selected through multiple criteria, such as space, label, parent, and date selection.
@@ -40,14 +44,15 @@
 - Normalize Jira changelog responses into common issue-history records.
 - Normalize Jira sprint responses into common sprint records with ID, name, dates, goal, committed points, completed points, remaining points, and scope changes.
 - Apply period filtering to issue creation, updates, resolution, and sprint membership changes.
+- Apply the inclusive reporting-period boundaries consistently to Jira issue and sprint-membership events and Confluence page creation and update activity.
 - Normalize eligible Confluence pages into common page records and extracted project-update, risk, decision, blocker, dependency, and action-item facts.
 - Preserve Confluence source links and reporting-period metadata on each selected page and extracted fact.
 - Mark custom Jira fields, points, sprint history, scope changes, and other unmapped or inaccessible values as unavailable rather than inventing them.
 - Detect incompatible source facts, including different values for issue status, sprint metrics, scope, decisions, blockers, dates, owners, or priorities.
 - Apply source precedence only where the backlog explicitly defines it, such as Jira for issue and sprint metrics and Confluence for documented updates and stakeholder decisions.
-- Continue independently for source-neutral normalization when one source is unavailable.
-- Return a clearly labeled partial retrieval for Confluence availability failures when Jira core data is available.
-- Stop retrieval and report a failure without a misleading success report when Jira core project or sprint data is unavailable.
+- Source-neutral normalization of available data may continue internally when one source is unavailable, when useful and without substituting unsupported facts. This does not bypass the required-source rules for returned results.
+- When Jira core project or sprint data is unavailable, stop retrieval and report a failure. Return only a clearly labeled failure result with the unavailable-source status and safe retrieval/validation error details; do not return normalized source records or a partial report, even if Confluence data was retrieved or normalized internally.
+- When Confluence is unavailable but Jira core project and sprint data are available, return a clearly labeled partial retrieval containing only validated Jira data, identify Confluence as unavailable, and do not invent Confluence records or facts.
 - Preserve prior report files and prior output artifacts when source retrieval or rendering fails.
 - Handle Jira and Confluence pagination completely; stop safely and report a pagination error if continuation is malformed or unavailable.
 - Bound retry attempts and use provider retry guidance, including retry-after and rate-limit headers, without retrying indefinitely.
@@ -56,6 +61,7 @@
 - Map 403 and denied objects to permission or access errors.
 - Map 429 and retry-after exhaustion to bounded rate-limit errors.
 - Map timeout and provider outage failures to source-availability errors.
+- If required credentials are missing and no request is sent, report credentials as missing and source reachability as untested. If authentication is canceled before a request, report that authentication was canceled and source reachability as untested. Report source unavailability only when an attempted request establishes a timeout or provider outage; do not classify missing credentials or canceled authentication as provider outages.
 - Map malformed provider responses to validation or parsing errors.
 - Log only provider-neutral status and structural details needed for diagnosis.
 - Never place credentials, authorization headers, secret values, full issue descriptions, private comments, or unnecessary personal data in logs or output.
